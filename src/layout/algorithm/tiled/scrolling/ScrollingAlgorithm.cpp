@@ -650,7 +650,10 @@ CScrollingAlgorithm::CScrollingAlgorithm() : m_scrollingFullscreenHandler(makeUn
 
         static const auto PFOLLOW_FOCUS = CConfigValue<Config::INTEGER>("scrolling:follow_focus");
 
-        if (!Desktop::isHardInputFocusReason(reason))
+        // hover focus is soft, and subject to follow_min_visible
+        const bool SOFT_HOVER = *PFOLLOW_FOCUS && reason == Desktop::FOCUS_REASON_FFM;
+
+        if (!Desktop::isHardInputFocusReason(reason) && !SOFT_HOVER)
             return;
 
         if (pWindow->m_workspace != m_parent->space()->workspace())
